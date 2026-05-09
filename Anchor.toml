@@ -1,0 +1,21 @@
+[toolchain]
+package_manager = "yarn"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+wishbox = "5HQKCnApvXyXFfdw5oGCjMm17WjjBcqHq2jtUdSbnSrC"
+
+[programs.devnet]
+wishbox = "5HQKCnApvXyXFfdw5oGCjMm17WjjBcqHq2jtUdSbnSrC"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "cargo test"
+
+[hooks]

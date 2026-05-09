@@ -1,0 +1,128 @@
+{
+  "address": "5HQKCnApvXyXFfdw5oGCjMm17WjjBcqHq2jtUdSbnSrC",
+  "metadata": {
+    "name": "wishbox",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "add_contribution",
+      "discriminator": [
+        115,
+        15,
+        193,
+        201,
+        25,
+        254,
+        227,
+        124
+      ],
+      "accounts": [
+        {
+          "name": "wish",
+          "writable": true
+        },
+        {
+          "name": "contributor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "initialize_wish",
+      "discriminator": [
+        171,
+        104,
+        205,
+        94,
+        170,
+        63,
+        222,
+        44
+      ],
+      "accounts": [
+        {
+          "name": "wish",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "initiator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "description_hash",
+          "type": "string"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Wish",
+      "discriminator": [
+        19,
+        93,
+        74,
+        238,
+        190,
+        158,
+        94,
+        132
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "ArithmeticOverflow",
+      "msg": "Numerical overflow"
+    }
+  ],
+  "types": [
+    {
+      "name": "Wish",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "initiator",
+            "type": "pubkey"
+          },
+          {
+            "name": "bounty",
+            "type": "u64"
+          },
+          {
+            "name": "description_hash",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  ]
+}
